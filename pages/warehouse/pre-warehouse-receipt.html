@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>前置仓收货 - 航空物流货代系统</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    .sidebar-menu-item:hover { background-color: #edf2f7; }
+    .sidebar-menu-item.active { background-color: #e2e8f0; border-right: 3px solid #3182ce; }
+    .status-badge { padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+    .status-pending { background: #fef3c7; color: #92400e; }
+    .status-receiving { background: #dbeafe; color: #1e40af; }
+    .status-completed { background: #d1fae5; color: #065f46; }
+    .status-exception { background: #fee2e2; color: #991b1b; }
+    .table-row:hover { background-color: #f7fafc; }
+  </style>
+</head>
+<body class="bg-gray-100">
+  <!-- 顶部导航栏 -->
+  <header class="h-16 bg-blue-900 text-white flex items-center justify-between px-6 fixed w-full top-0 z-50">
+    <div class="flex items-center gap-4">
+      <i class="fas fa-plane text-2xl"></i>
+      <span class="text-xl font-bold">航空物流货代系统</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="text-sm"><i class="fas fa-user mr-2"></i>操作员：张三</span>
+      <button class="text-sm hover:text-gray-300"><i class="fas fa-sign-out-alt mr-1"></i>退出</button>
+    </div>
+  </header>
+
+  <div class="flex pt-16">
+    <!-- 左侧菜单栏 -->
+    <aside class="w-60 bg-white h-screen fixed left-0 top-16 border-r border-gray-200 overflow-y-auto">
+      <nav class="py-4">
+        <a href="../../index.html" class="sidebar-menu-item flex items-center px-6 py-3 text-gray-700">
+          <i class="fas fa-tachometer-alt w-6"></i>
+          <span>首页</span>
+        </a>
+        <a href="../booking/booking-list.html" class="sidebar-menu-item flex items-center px-6 py-3 text-gray-700">
+          <i class="fas fa-calendar-check w-6"></i>
+          <span>订舱管理</span>
+        </a>
+        <a href="../customs/customs-list.html" class="sidebar-menu-item flex items-center px-6 py-3 text-gray-700">
+          <i class="fas fa-file-alt w-6"></i>
+          <span>报关管理</span>
+        </a>
+        <a href="../finance/finance-list.html" class="sidebar-menu-item flex items-center px-6 py-3 text-gray-700">
+          <i class="fas fa-dollar-sign w-6"></i>
+          <span>费用管理</span>
+        </a>
+        <a href="pre-warehouse-receipt.html" class="sidebar-menu-item active flex items-center px-6 py-3 text-gray-700">
+          <i class="fas fa-warehouse w-6"></i>
+          <span>前置仓收货</span>
+        </a>
+        <a href="warehouse-inbound.html" class="sidebar-menu-item flex items-center px-6 py-3 text-gray-700">
+          <i class="fas fa-dolly w-6"></i>
+          <span>内场入库</span>
+        </a>
+        <a href="../report/report-dashboard.html" class="sidebar-menu-item flex items-center px-6 py-3 text-gray-700">
+          <i class="fas fa-chart-bar w-6"></i>
+          <span>报表统计</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="flex-1 ml-60 p-6">
+      <!-- 页面标题 -->
+      <div class="mb-6">
+        <h1 class="text-2xl font-bold text-gray-800">前置仓收货</h1>
+        <p class="text-gray-500 text-sm mt-1">管理外场前置仓的货物收货、称重、贴标等操作</p>
+      </div>
+
+      <!-- 统计卡片 -->
+      <div class="grid grid-cols-4 gap-4 mb-6">
+        <div class="bg-white rounded-lg shadow p-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-gray-500 text-sm">今日待收货</p>
+              <p class="text-2xl font-bold text-blue-600">28</p>
+            </div>
+            <i class="fas fa-inbox text-3xl text-blue-200"></i>
+          </div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-gray-500 text-sm">收货中</p>
+              <p class="text-2xl font-bold text-yellow-600">12</p>
+            </div>
+            <i class="fas fa-spinner text-3xl text-yellow-200"></i>
+          </div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-gray-500 text-sm">已完成</p>
+              <p class="text-2xl font-bold text-green-600">156</p>
+            </div>
+            <i class="fas fa-check-circle text-3xl text-green-200"></i>
+          </div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-gray-500 text-sm">异常件</p>
+              <p class="text-2xl font-bold text-red-600">3</p>
+            </div>
+            <i class="fas fa-exclamation-triangle text-3xl text-red-200"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- 查询筛选区 -->
+      <div class="bg-white rounded-lg shadow p-4 mb-6">
+        <div class="grid grid-cols-5 gap-4">
+          <div>
+            <label class="block text-sm text-gray-600 mb-1">入仓单号</label>
+            <input type="text" placeholder="请输入入仓单号" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500">
+          </div>
+          <div>
+            <label class="block text-sm text-gray-600 mb-1">订舱号</label>
+            <input type="text" placeholder="请输入订舱号" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500">
+          </div>
+          <div>
+            <label class="block text-sm text-gray-600 mb-1">客户名称</label>
+            <select class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500">
+              <option value="">全部客户</option>
+              <option value="中外运">中外运</option>
+              <option value="嘉里物流">嘉里物流</option>
+              <option value="德迅">德迅</option>
+              <option value="泛亚班拿">泛亚班拿</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-600 mb-1">收货日期</label>
+            <input type="date" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500">
+          </div>
+          <div>
+            <label class="block text-sm text-gray-600 mb-1">状态</label>
+            <select class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500">
+              <option value="">全部状态</option>
+              <option value="pending">待收货</option>
+              <option value="receiving">收货中</option>
+              <option value="completed">已完成</option>
+              <option value="exception">异常</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 mt-4">
+          <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300">
+            <i class="fas fa-undo mr-1"></i>重置
+          </button>
+          <button class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+            <i class="fas fa-search mr-1"></i>查询
+          </button>
+        </div>
+      </div>
+
+      <!-- 操作按钮区 -->
+      <div class="flex justify-between items-center mb-4">
+        <div class="flex gap-2">
+          <button onclick="openModal('createModal')" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+            <i class="fas fa-plus mr-1"></i>新建收货
+          </button>
+          <button class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">
+            <i class="fas fa-barcode mr-1"></i>扫码收货
+          </button>
+          <button class="px-4 py-2 bg-yellow-600 text-white rounded hover:bg-yellow-700">
+            <i class="fas fa-print mr-1"></i>打印标签
+          </button>
+        </div>
+        <div class="flex gap-2">
+          <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300">
+            <i class="fas fa-file-import mr-1"></i>导入
+          </button>
+          <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300">
+            <i class="fas fa-file-export mr-1"></i>导出
+          </button>
+        </div>
+      </div>
+
+      <!-- 数据表格区 -->
+      <div class="bg-white rounded-lg shadow overflow-hidden">
+        <table class="w-full">
+          <thead class="bg-gray-50">
+            <tr>
+              <th class="px-4 py-3 text-left text-sm font-medium text-gray-600 w-10">
+                <input type="checkbox" class="rounded">
+              </th>
+              <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">入仓单号</th>
+              <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">订舱号</th>
+              <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">客户名称</th>
+              <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">货物信息</th>
+              <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">件/重/体</th>
+              <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">预约时间</th>
+              <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">实际收货</th>
+              <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">收货仓管</th>
+              <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">状态</th>
+              <th class="px-4 py-3 text-left text-sm font-medium text-gray-600">操作</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200">
+            <tr class="table-row">
+              <td class="px-4 py-3"><input type="checkbox" class="rounded"></td>
+              <td class="px-4 py-3 text-sm text-blue-600 cursor-pointer hover:underline">IN202504160001</td>
+              <td class="px-4 py-3 text-sm">BK202504160001</td>
+              <td class="px-4 py-3 text-sm">中外运</td>
+              <td class="px-4 py-3 text-sm">电子产品</td>
+              <td class="px-4 py-3 text-sm">50件/850kg/12.5cbm</td>
+              <td class="px-4 py-3 text-sm">2025-04-16 14:00</td>
+              <td class="px-4 py-3 text-sm">2025-04-16 13:45</td>
+              <td class="px-4 py-3 text-sm">李四</td>
+              <td class="px-4 py-3"><span class="status-badge status-completed">已完成</span></td>
+              <td class="px-4 py-3 text-sm">
+                <button class="text-blue-600 hover:text-blue-800 mr-2"><i class="fas fa-eye"></i></button>
+                <button class="text-green-600 hover:text-green-800 mr-2"><i class="fas fa-edit"></i></button>
+                <button class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="px-4 py-3"><input type="checkbox" class="rounded"></td>
+              <td class="px-4 py-3 text-sm text-blue-600 cursor-pointer hover:underline">IN202504160002</td>
+              <td class="px-4 py-3 text-sm">BK202504160002</td>
+              <td class="px-4 py-3 text-sm">嘉里物流</td>
+              <td class="px-4 py-3 text-sm">服装</td>
+              <td class="px-4 py-3 text-sm">120件/680kg/8.2cbm</td>
+              <td class="px-4 py-3 text-sm">2025-04-16 15:00</td>
+              <td class="px-4 py-3 text-sm">-</td>
+              <td class="px-4 py-3 text-sm">-</td>
+              <td class="px-4 py-3"><span class="status-badge status-pending">待收货</span></td>
+              <td class="px-4 py-3 text-sm">
+                <button class="text-blue-600 hover:text-blue-800 mr-2"><i class="fas fa-eye"></i></button>
+                <button class="text-green-600 hover:text-green-800 mr-2"><i class="fas fa-play"></i></button>
+                <button class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="px-4 py-3"><input type="checkbox" class="rounded"></td>
+              <td class="px-4 py-3 text-sm text-blue-600 cursor-pointer hover:underline">IN202504160003</td>
+              <td class="px-4 py-3 text-sm">BK202504160003</td>
+              <td class="px-4 py-3 text-sm">德迅</td>
+              <td class="px-4 py-3 text-sm">机械设备</td>
+              <td class="px-4 py-3 text-sm">8件/1200kg/15.0cbm</td>
+              <td class="px-4 py-3 text-sm">2025-04-16 16:00</td>
+              <td class="px-4 py-3 text-sm">2025-04-16 15:30</td>
+              <td class="px-4 py-3 text-sm">王五</td>
+              <td class="px-4 py-3"><span class="status-badge status-receiving">收货中</span></td>
+              <td class="px-4 py-3 text-sm">
+                <button class="text-blue-600 hover:text-blue-800 mr-2"><i class="fas fa-eye"></i></button>
+                <button class="text-green-600 hover:text-green-800 mr-2"><i class="fas fa-edit"></i></button>
+                <button class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="px-4 py-3"><input type="checkbox" class="rounded"></td>
+              <td class="px-4 py-3 text-sm text-blue-600 cursor-pointer hover:underline">IN202504160004</td>
+              <td class="px-4 py-3 text-sm">BK202504160004</td>
+              <td class="px-4 py-3 text-sm">泛亚班拿</td>
+              <td class="px-4 py-3 text-sm">化工品</td>
+              <td class="px-4 py-3 text-sm">25件/450kg/5.5cbm</td>
+              <td class="px-4 py-3 text-sm">2025-04-16 10:00</td>
+              <td class="px-4 py-3 text-sm">2025-04-16 09:50</td>
+              <td class="px-4 py-3 text-sm">李四</td>
+              <td class="px-4 py-3"><span class="status-badge status-exception">异常</span></td>
+              <td class="px-4 py-3 text-sm">
+                <button class="text-blue-600 hover:text-blue-800 mr-2"><i class="fas fa-eye"></i></button>
+                <button class="text-yellow-600 hover:text-yellow-800 mr-2"><i class="fas fa-exclamation-circle"></i></button>
+                <button class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+              </td>
+            </tr>
+            <tr class="table-row">
+              <td class="px-4 py-3"><input type="checkbox" class="rounded"></td>
+              <td class="px-4 py-3 text-sm text-blue-600 cursor-pointer hover:underline">IN202504160005</td>
+              <td class="px-4 py-3 text-sm">BK202504160005</td>
+              <td class="px-4 py-3 text-sm">乔达</td>
+              <td class="px-4 py-3 text-sm">医药用品</td>
+              <td class="px-4 py-3 text-sm">15件/120kg/1.8cbm</td>
+              <td class="px-4 py-3 text-sm">2025-04-16 11:00</td>
+              <td class="px-4 py-3 text-sm">2025-04-16 10:55</td>
+              <td class="px-4 py-3 text-sm">王五</td>
+              <td class="px-4 py-3"><span class="status-badge status-completed">已完成</span></td>
+              <td class="px-4 py-3 text-sm">
+                <button class="text-blue-600 hover:text-blue-800 mr-2"><i class="fas fa-eye"></i></button>
+                <button class="text-green-600 hover:text-green-800 mr-2"><i class="fas fa-edit"></i></button>
+                <button class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- 分页组件 -->
+        <div class="flex justify-between items-center px-4 py-3 border-t border-gray-200">
+          <div class="text-sm text-gray-600">
+            共 <span class="font-medium">199</span> 条记录，每页
+            <select class="mx-1 px-2 py-1 border border-gray-300 rounded">
+              <option>10</option>
+              <option>20</option>
+              <option>50</option>
+              <option>100</option>
+            </select>
+            条
+          </div>
+          <div class="flex gap-1">
+            <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100 text-sm">上一页</button>
+            <button class="px-3 py-1 bg-blue-600 text-white rounded text-sm">1</button>
+            <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100 text-sm">2</button>
+            <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100 text-sm">3</button>
+            <span class="px-2 py-1">...</span>
+            <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100 text-sm">20</button>
+            <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100 text-sm">下一页</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 新建收货弹窗 -->
+  <div id="createModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-lg w-[800px] max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center px-6 py-4 border-b border-gray-200">
+        <h2 class="text-lg font-bold text-gray-800">新建前置仓收货</h2>
+        <button onclick="closeModal('createModal')" class="text-gray-500 hover:text-gray-700">
+          <i class="fas fa-times text-xl"></i>
+        </button>
+      </div>
+      <div class="p-6">
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">订舱号 <span class="text-red-500">*</span></label>
+            <div class="flex gap-2">
+              <input type="text" placeholder="请输入或选择订舱号" class="flex-1 px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500">
+              <button class="px-3 py-2 bg-gray-200 rounded hover:bg-gray-300"><i class="fas fa-search"></i></button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">客户名称</label>
+            <input type="text" readonly class="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded" value="自动带出">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">预约收货时间 <span class="text-red-500">*</span></label>
+            <input type="datetime-local" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">送货车辆</label>
+            <input type="text" placeholder="车牌号" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">司机姓名</label>
+            <input type="text" placeholder="司机姓名" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500">
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">司机电话</label>
+            <input type="text" placeholder="司机联系电话" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500">
+          </div>
+          <div class="col-span-2">
+            <label class="block text-sm font-medium text-gray-700 mb-1">货物信息</label>
+            <div class="bg-gray-50 p-4 rounded">
+              <div class="grid grid-cols-4 gap-4 mb-4">
+                <div>
+                  <label class="block text-xs text-gray-600 mb-1">件数</label>
+                  <input type="number" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                  <label class="block text-xs text-gray-600 mb-1">重量(KG)</label>
+                  <input type="number" step="0.1" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                  <label class="block text-xs text-gray-600 mb-1">体积(CBM)</label>
+                  <input type="number" step="0.01" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                  <label class="block text-xs text-gray-600 mb-1">包装类型</label>
+                  <select class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500">
+                    <option>纸箱</option>
+                    <option>木箱</option>
+                    <option>托盘</option>
+                    <option>编织袋</option>
+                    <option>裸装</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs text-gray-600 mb-1">货物名称</label>
+                <input type="text" placeholder="请描述货物内容" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500">
+              </div>
+            </div>
+          </div>
+          <div class="col-span-2">
+            <label class="block text-sm font-medium text-gray-700 mb-1">备注</label>
+            <textarea rows="3" placeholder="特殊要求或注意事项" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 px-6 py-4 border-t border-gray-200 bg-gray-50">
+        <button onclick="closeModal('createModal')" class="px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300">取消</button>
+        <button onclick="closeModal('createModal')" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 弹窗控制
+    function openModal(modalId) {
+      document.getElementById(modalId).classList.remove('hidden');
+      document.getElementById(modalId).classList.add('flex');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+      document.getElementById(modalId).classList.remove('flex');
+    }
+
+    // 点击弹窗外部关闭
+    document.getElementById('createModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeModal('createModal');
+      }
+    });
+  </script>
+</body>
+</html>

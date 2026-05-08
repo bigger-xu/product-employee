@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>预约记录 - 航空物流司机端</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    .status-badge { padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+    .status-pending { background: #fef3c7; color: #92400e; }
+    .status-cancelled { background: #f3f4f6; color: #6b7280; }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+  <div class="bg-blue-900 text-white px-4 py-3 flex items-center justify-between sticky top-0 z-50">
+    <a href="index.html" class="flex items-center gap-3">
+      <i class="fas fa-plane text-xl"></i>
+      <span class="font-bold">ECargo-司机端</span>
+    </a>
+  </div>
+
+  <div class="p-4">
+    <div class="mb-4">
+      <h1 class="text-xl font-bold text-gray-800">预约记录</h1>
+    </div>
+
+    <div id="recordsList" class="space-y-3">
+    </div>
+
+    <div id="emptyView" class="hidden text-center py-12">
+      <i class="fas fa-calendar-times text-5xl text-gray-300 mb-4"></i>
+      <p class="text-gray-500">暂无预约记录</p>
+    </div>
+  </div>
+
+  <div id="detailModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-lg w-[90%] max-h-[80vh] overflow-y-auto">
+      <div class="sticky top-0 bg-white flex justify-between items-center px-4 py-3 border-b border-gray-200">
+        <h2 class="font-bold text-gray-800">预约详情</h2>
+        <button onclick="closeDetailModal()" class="text-gray-500 hover:text-gray-700">
+          <i class="fas fa-times text-xl"></i>
+        </button>
+      </div>
+      <div class="p-4 space-y-3">
+        <div class="bg-gray-50 rounded-lg p-4 space-y-2">
+          <div class="flex justify-between">
+            <span class="text-gray-500">入仓单号</span>
+            <span id="detailInboundNo" class="text-gray-800 font-medium">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500">前置仓</span>
+            <span id="detailWarehouse" class="text-gray-800">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500">车牌号</span>
+            <span id="detailPlate" class="text-gray-800">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500">预约时间</span>
+            <span id="detailCreateTime" class="text-gray-800">-</span>
+          </div>
+        </div>
+        <div class="bg-gray-50 rounded-lg p-4 space-y-2">
+          <div class="flex justify-between">
+            <span class="text-gray-500">件數</span>
+            <span id="detailPieces" class="text-gray-800">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500">重量(KG)</span>
+            <span id="detailWeight" class="text-gray-800">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500">体积(CBM)</span>
+            <span id="detailVolume" class="text-gray-800">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500">预计送达时间</span>
+            <span id="detailEta" class="text-gray-800">-</span>
+          </div>
+        </div>
+        <div id="detailRemarkBox" class="bg-gray-50 rounded-lg p-4 hidden">
+          <div class="text-gray-500 text-sm mb-1">备注</div>
+          <div id="detailRemark" class="text-gray-800">-</div>
+        </div>
+      </div>
+      <div class="sticky bottom-0 bg-gray-50 px-4 py-3 border-t border-gray-200 flex gap-2">
+        <button onclick="closeDetailModal()" class="flex-1 py-3 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 font-medium">关闭</button>
+        <button id="cancelBtn" onclick="cancelBooking()" class="flex-1 py-3 bg-red-500 text-white rounded-lg hover:bg-red-600 font-medium">取消预约</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentRecord = null;
+
+    function getRecords() {
+      return JSON.parse(localStorage.getItem('bookingRecords') || '[]');
+    }
+
+    function saveRecords(records) {
+      localStorage.setItem('bookingRecords', JSON.stringify(records));
+    }
+
+    function renderRecords() {
+      const records = getRecords();
+      const container = document.getElementById('recordsList');
+      const emptyView = document.getElementById('emptyView');
+      
+      if (records.length === 0) {
+        container.classList.add('hidden');
+        emptyView.classList.remove('hidden');
+        return;
+      }
+      
+      container.classList.remove('hidden');
+      emptyView.classList.add('hidden');
+      
+      let html = '';
+      records.forEach((r, index) => {
+        const statusClass = r.status === 'cancelled' ? 'status-cancelled' : 'status-pending';
+        const statusText = r.status === 'cancelled' ? '已取消' : '待执行';
+        html += `
+          <div class="bg-white rounded-lg shadow p-4">
+            <div class="flex justify-between items-start mb-2">
+              <div>
+                <h3 class="font-bold text-gray-800">${r.inboundNo}</h3>
+                <p class="text-sm text-gray-500">${r.plate}</p>
+              </div>
+              <span class="status-badge ${statusClass}">${statusText}</span>
+            </div>
+            <div class="bg-gray-50 rounded-lg p-2 mb-3 space-y-1">
+              <div class="flex justify-between text-sm">
+                <span class="text-gray-500">件/重/体</span>
+                <span class="text-gray-800">${r.pieces}件/${r.weight}kg/${r.volume}cbm</span>
+              </div>
+              <div class="flex justify-between text-sm">
+                <span class="text-gray-500">预计送达</span>
+                <span class="text-gray-800">${r.eta}</span>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="viewDetail(${index})" class="flex-1 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium">查看详情</button>
+              ${r.status !== 'cancelled' ? '<button onclick="cancelBooking(' + index + ')" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">取消</button>' : ''}
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function viewDetail(index) {
+      const records = getRecords();
+      currentRecord = { index, ...records[index] };
+      const r = records[index];
+      
+      document.getElementById('detailInboundNo').textContent = r.inboundNo;
+      document.getElementById('detailWarehouse').textContent = r.warehouse || '-';
+      document.getElementById('detailPlate').textContent = r.plate;
+      document.getElementById('detailCreateTime').textContent = r.createTime;
+      document.getElementById('detailPieces').textContent = r.pieces;
+      document.getElementById('detailWeight').textContent = r.weight;
+      document.getElementById('detailVolume').textContent = r.volume;
+      document.getElementById('detailEta').textContent = r.eta;
+      
+      if (r.remark) {
+        document.getElementById('detailRemarkBox').classList.remove('hidden');
+        document.getElementById('detailRemark').textContent = r.remark;
+      } else {
+        document.getElementById('detailRemarkBox').classList.add('hidden');
+      }
+      
+      const cancelBtn = document.getElementById('cancelBtn');
+      if (r.status === 'cancelled') {
+        cancelBtn.classList.add('hidden');
+      } else {
+        cancelBtn.classList.remove('hidden');
+      }
+      
+      document.getElementById('detailModal').classList.remove('hidden');
+      document.getElementById('detailModal').classList.add('flex');
+    }
+
+    function cancelBooking(index) {
+      if (index === undefined) index = currentRecord.index;
+      if (!confirm('确定要取消该预约吗？')) return;
+      
+      const records = getRecords();
+      records[index].status = 'cancelled';
+      saveRecords(records);
+      
+      closeDetailModal();
+      renderRecords();
+      alert('预约已取消');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+      document.getElementById('detailModal').classList.remove('flex');
+      currentRecord = null;
+    }
+
+    document.getElementById('detailModal').addEventListener('click', function(e) {
+      if (e.target === this) closeDetailModal();
+    });
+
+    window.onload = renderRecords;
+  </script>
+</body>
+</html>

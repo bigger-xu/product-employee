@@ -1,0 +1,120 @@
+{
+  "name": "html-prototype",
+  "description": "生成航空物流货代系统的HTML原型页面",
+  "version": "1.0.0",
+  "triggers": ["创建页面", "生成原型", "设计界面"],
+  "parameters": {
+    "page_name": {
+      "type": "string",
+      "description": "页面名称，如：订舱列表、报关单管理",
+      "required": true
+    },
+    "module": {
+      "type": "string",
+      "description": "所属模块",
+      "enum": ["booking", "customs", "finance", "warehouse", "tracking", "report", "system"],
+      "required": true
+    },
+    "page_type": {
+      "type": "string",
+      "description": "页面类型",
+      "enum": ["list", "form", "detail", "dashboard"],
+      "default": "list"
+    },
+    "features": {
+      "type": "array",
+      "description": "页面功能",
+      "items": {
+        "type": "string",
+        "enum": ["search", "filter", "create", "edit", "delete", "batch", "export", "import", "print"]
+      },
+      "default": ["search", "create", "edit"]
+    }
+  },
+  "workflow": [
+    "分析页面需求，确定字段清单",
+    "设计页面布局结构",
+    "生成HTML代码，包含完整样式和交互",
+    "添加示例数据",
+    "验证代码可运行"
+  ],
+  "output_rules": {
+    "file_extension": ".html",
+    "naming_convention": "kebab-case",
+    "include_tailwind": true,
+    "responsive": true,
+    "chinese_ui": true
+  },
+  "field_templates": {
+    "booking": {
+      "search_fields": ["订舱号", "客户名称", "航线", "航班日期", "状态"],
+      "table_columns": ["订舱号", "委托日期", "客户名称", "起运港", "目的港", "件数/重量/体积", "航班信息", "状态", "操作"],
+      "form_fields": [
+        { "label": "客户名称", "type": "select", "required": true },
+        { "label": "起运港", "type": "select", "required": true },
+        { "label": "目的港", "type": "select", "required": true },
+        { "label": "件数", "type": "number", "required": true },
+        { "label": "重量(KG)", "type": "number", "required": true },
+        { "label": "体积(CBM)", "type": "number", "required": true },
+        { "label": "货物名称", "type": "text", "required": true },
+        { "label": "航班日期", "type": "date", "required": true },
+        { "label": "备注", "type": "textarea", "required": false }
+      ]
+    },
+    "customs": {
+      "search_fields": ["报关单号", "进出口类型", "申报日期", "状态"],
+      "table_columns": ["报关单号", "类型", "申报日期", "经营单位", "货物名称", "申报金额", "关税", "状态", "操作"],
+      "form_fields": [
+        { "label": "进出口类型", "type": "radio", "options": ["进口", "出口"], "required": true },
+        { "label": "经营单位", "type": "select", "required": true },
+        { "label": "海关编码", "type": "text", "required": true },
+        { "label": "货物名称", "type": "text", "required": true },
+        { "label": "申报金额", "type": "number", "required": true },
+        { "label": "申报币种", "type": "select", "required": true },
+        { "label": "原产地", "type": "text", "required": false }
+      ]
+    },
+    "finance": {
+      "search_fields": ["费用单号", "关联单号", "客户/供应商", "费用类型"],
+      "table_columns": ["费用单号", "关联单号", "往来单位", "费用类型", "金额", "币种", "结算方式", "状态", "操作"],
+      "form_fields": [
+        { "label": "往来单位", "type": "select", "required": true },
+        { "label": "费用类型", "type": "select", "options": ["空运费", "燃油附加费", "报关费", "拖车费", "操作费", "仓储费"], "required": true },
+        { "label": "金额", "type": "number", "required": true },
+        { "label": "币种", "type": "select", "options": ["CNY", "USD", "EUR", "HKD"], "required": true },
+        { "label": "结算方式", "type": "select", "options": ["预付", "到付", "月结"], "required": true }
+      ]
+    }
+  },
+  "ui_components": {
+    "header": {
+      "height": "64px",
+      "background": "#1a365d",
+      "elements": ["logo", "系统名称", "用户信息", "退出按钮"]
+    },
+    "sidebar": {
+      "width": "240px",
+      "background": "#f7fafc",
+      "menu_items": [
+        { "icon": "dashboard", "label": "首页", "path": "index.html" },
+        { "icon": "booking", "label": "订舱管理", "path": "pages/booking/booking-list.html" },
+        { "icon": "customs", "label": "报关管理", "path": "pages/customs/customs-list.html" },
+        { "icon": "finance", "label": "费用管理", "path": "pages/finance/finance-list.html" },
+        { "icon": "warehouse", "label": "仓储管理", "path": "pages/warehouse/warehouse-list.html" },
+        { "icon": "report", "label": "报表统计", "path": "pages/report/report-dashboard.html" }
+      ]
+    },
+    "table": {
+      "striped": true,
+      "hover": true,
+      "bordered": true,
+      "pagination": { "page_size": 10, "page_sizes": [10, 20, 50, 100] }
+    },
+    "buttons": {
+      "primary": { "bg": "#3182ce", "text": "#ffffff" },
+      "success": { "bg": "#38a169", "text": "#ffffff" },
+      "danger": { "bg": "#e53e3e", "text": "#ffffff" },
+      "default": { "bg": "#e2e8f0", "text": "#1a202c" }
+    }
+  }
+}

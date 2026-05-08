@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>前置仓操作看板 - 航空物流货代系统</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    .sidebar-menu-item:hover { background-color: #edf2f7; }
+    .sidebar-menu-item.active { background-color: #e2e8f0; border-right: 3px solid #3182ce; }
+    .status-badge { padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+    .status-pending { background: #fef3c7; color: #92400e; }
+    .status-receiving { background: #dbeafe; color: #1e40af; }
+    .status-completed { background: #d1fae5; color: #065f46; }
+    .status-exception { background: #fee2e2; color: #991b1b; }
+    .task-card { transition: all 0.2s; }
+    .task-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .todo-item { border-left: 4px solid; }
+    .todo-urgent { border-left-color: #e53e3e; }
+    .todo-normal { border-left-color: #3182ce; }
+    .todo-low { border-left-color: #38a169; }
+    .timeline-dot { width: 12px; height: 12px; border-radius: 50%; background: #3182ce; }
+  </style>
+</head>
+<body class="bg-gray-100">
+  <!-- 顶部导航栏 -->
+  <header class="h-16 bg-blue-900 text-white flex items-center justify-between px-6 fixed w-full top-0 z-50">
+    <div class="flex items-center gap-4">
+      <i class="fas fa-plane text-2xl"></i>
+      <span class="text-xl font-bold">航空物流货代系统</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="text-sm"><i class="fas fa-user mr-2"></i>操作员：李四</span>
+      <button class="text-sm hover:text-gray-300"><i class="fas fa-sign-out-alt mr-1"></i>退出</button>
+    </div>
+  </header>
+
+  <div class="flex pt-16">
+    <!-- 左侧菜单栏 -->
+    <aside class="w-60 bg-white h-screen fixed left-0 top-16 border-r border-gray-200 overflow-y-auto">
+      <nav class="py-4">
+        <a href="../../index.html" class="sidebar-menu-item flex items-center px-6 py-3 text-gray-700">
+          <i class="fas fa-tachometer-alt w-6"></i>
+          <span>首页</span>
+        </a>
+        <a href="../booking/booking-list.html" class="sidebar-menu-item flex items-center px-6 py-3 text-gray-700">
+          <i class="fas fa-calendar-check w-6"></i>
+          <span>订舱管理</span>
+        </a>
+        <a href="../customs/customs-list.html" class="sidebar-menu-item flex items-center px-6 py-3 text-gray-700">
+          <i class="fas fa-file-alt w-6"></i>
+          <span>报关管理</span>
+        </a>
+        <a href="../finance/finance-list.html" class="sidebar-menu-item flex items-center px-6 py-3 text-gray-700">
+          <i class="fas fa-dollar-sign w-6"></i>
+          <span>费用管理</span>
+        </a>
+        <a href="warehouse-dashboard.html" class="sidebar-menu-item active flex items-center px-6 py-3 text-gray-700">
+          <i class="fas fa-th-large w-6"></i>
+          <span>前置仓看板</span>
+        </a>
+        <a href="pre-warehouse-receipt.html" class="sidebar-menu-item flex items-center px-6 py-3 text-gray-700">
+          <i class="fas fa-warehouse w-6"></i>
+          <span>前置仓收货</span>
+        </a>
+        <a href="warehouse-inbound.html" class="sidebar-menu-item flex items-center px-6 py-3 text-gray-700">
+          <i class="fas fa-dolly w-6"></i>
+          <span>内场入库</span>
+        </a>
+        <a href="../report/report-dashboard.html" class="sidebar-menu-item flex items-center px-6 py-3 text-gray-700">
+          <i class="fas fa-chart-bar w-6"></i>
+          <span>报表统计</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="flex-1 ml-60 p-6">
+      <!-- 页面标题 -->
+      <div class="mb-6 flex justify-between items-center">
+        <div>
+          <h1 class="text-2xl font-bold text-gray-800">前置仓操作看板</h1>
+          <p class="text-gray-500 text-sm mt-1">今日待办事项和作业进度一览</p>
+        </div>
+        <div class="flex gap-2">
+          <span class="text-sm text-gray-600 py-2"><i class="fas fa-calendar mr-1"></i>2025-04-16 星期三</span>
+        </div>
+      </div>
+
+      <!-- 统计卡片 -->
+      <div class="grid grid-cols-4 gap-4 mb-6">
+        <div class="bg-white rounded-lg shadow p-4 border-l-4 border-yellow-500">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-gray-500 text-sm">待收货</p>
+              <p class="text-2xl font-bold text-yellow-600">28</p>
+            </div>
+            <i class="fas fa-inbox text-3xl text-yellow-200"></i>
+          </div>
+          <p class="text-xs text-gray-500 mt-2">司机已预约，等待收货</p>
+        </div>
+        <div class="bg-white rounded-lg shadow p-4 border-l-4 border-blue-500">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-gray-500 text-sm">收货中</p>
+              <p class="text-2xl font-bold text-blue-600">12</p>
+            </div>
+            <i class="fas fa-spinner text-3xl text-blue-200"></i>
+          </div>
+          <p class="text-xs text-gray-500 mt-2">正在作业中</p>
+        </div>
+        <div class="bg-white rounded-lg shadow p-4 border-l-4 border-green-500">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-gray-500 text-sm">已完成</p>
+              <p class="text-2xl font-bold text-green-600">156</p>
+            </div>
+            <i class="fas fa-check-circle text-3xl text-green-200"></i>
+          </div>
+          <p class="text-xs text-gray-500 mt-2">今日已完成</p>
+        </div>
+        <div class="bg-white rounded-lg shadow p-4 border-l-4 border-red-500">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-gray-500 text-sm">异常件</p>
+              <p class="text-2xl font-bold text-red-600">3</p>
+            </div>
+            <i class="fas fa-exclamation-triangle text-3xl text-red-200"></i>
+          </div>
+          <p class="text-xs text-gray-500 mt-2">需要处理</p>
+        </div>
+      </div>
+
+      <!-- 快捷操作区 -->
+      <div class="bg-white rounded-lg shadow p-4 mb-6">
+        <h2 class="font-bold text-gray-800 mb-4"><i class="fas fa-bolt mr-2 text-yellow-500"></i>快捷操作</h2>
+        <div class="grid grid-cols-4 gap-4">
+          <a href="pre-warehouse-receipt.html" class="task-card flex items-center gap-3 p-4 bg-blue-50 rounded-lg hover:bg-blue-100">
+            <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center">
+              <i class="fas fa-qrcode text-xl text-white"></i>
+            </div>
+            <div>
+              <p class="font-medium text-gray-800">扫码收货</p>
+              <p class="text-xs text-gray-500">快速扫码入库</p>
+            </div>
+          </a>
+          <a href="pre-warehouse-receipt.html" class="task-card flex items-center gap-3 p-4 bg-green-50 rounded-lg hover:bg-green-100">
+            <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center">
+              <i class="fas fa-barcode text-xl text-white"></i>
+            </div>
+            <div>
+              <p class="font-medium text-gray-800">打印标签</p>
+              <p class="text-xs text-gray-500">批量打印标签</p>
+            </div>
+          </a>
+          <div class="task-card flex items-center gap-3 p-4 bg-purple-50 rounded-lg hover:bg-purple-100 cursor-pointer" onclick="openModal('exceptionModal')">
+            <div class="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center">
+              <i class="fas fa-exclamation-circle text-xl text-white"></i>
+            </div>
+            <div>
+              <p class="font-medium text-gray-800">异常处理</p>
+              <p class="text-xs text-gray-500">3条待处理</p>
+            </div>
+          </div>
+          <a href="pre-warehouse-receipt.html" class="task-card flex items-center gap-3 p-4 bg-orange-50 rounded-lg hover:bg-orange-100">
+            <div class="w-12 h-12 bg-orange-500 rounded-lg flex items-center justify-center">
+              <i class="fas fa-list-check text-xl text-white"></i>
+            </div>
+            <div>
+              <p class="font-medium text-gray-800">查看全部</p>
+              <p class="text-xs text-gray-500">收货记录</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- 待办事项列表 -->
+      <div class="grid grid-cols-2 gap-6 mb-6">
+        <!-- 紧急待办 -->
+        <div class="bg-white rounded-lg shadow">
+          <div class="flex justify-between items-center px-4 py-3 border-b border-gray-200">
+            <h2 class="font-bold text-gray-800"><i class="fas fa-fire mr-2 text-red-500"></i>紧急待办</h2>
+            <span class="text-sm text-red-600 font-medium">3</span>
+          </div>
+          <div class="p-4 space-y-3">
+            <div class="todo-item todo-urgent bg-red-50 rounded-lg p-3">
+              <div class="flex justify-between items-start">
+                <div>
+                  <p class="font-medium text-gray-800">异常件待处理 - IN202504160004</p>
+                  <p class="text-sm text-gray-500 mt-1">泛亚班拿 · 化工品 · 25件/450kg</p>
+                  <p class="text-xs text-red-600 mt-1"><i class="fas fa-exclamation-triangle mr-1"></i>重量差异：实收420kg，少30kg</p>
+                </div>
+                <span class="status-badge status-exception">异常</span>
+              </div>
+              <div class="flex gap-2 mt-3">
+                <button onclick="openModal('detailModal')" class="flex-1 py-1.5 bg-white border border-red-300 text-red-600 rounded text-sm hover:bg-red-50">查看</button>
+                <button onclick="resolveException(1)" class="flex-1 py-1.5 bg-red-500 text-white rounded text-sm hover:bg-red-600">处理</button>
+              </div>
+            </div>
+            <div class="todo-item todo-urgent bg-red-50 rounded-lg p-3">
+              <div class="flex justify-between items-start">
+                <div>
+                  <p class="font-medium text-gray-800">司机迟到 - IN202504160006</p>
+                  <p class="text-sm text-gray-500 mt-1">乔达 · 医药用品 · 15件</p>
+                  <p class="text-xs text-red-600 mt-1"><i class="fas fa-clock mr-1"></i>预约14:00，已超时1小时</p>
+                </div>
+                <span class="status-badge status-pending">迟到</span>
+              </div>
+              <div class="flex gap-2 mt-3">
+                <button onclick="openModal('detailModal')" class="flex-1 py-1.5 bg-white border border-red-300 text-red-600 rounded text-sm hover:bg-red-50">联系司机</button>
+                <button class="flex-1 py-1.5 bg-red-500 text-white rounded text-sm hover:bg-red-600">催促</button>
+              </div>
+            </div>
+            <div class="todo-item todo-urgent bg-red-50 rounded-lg p-3">
+              <div class="flex justify-between items-start">
+                <div>
+                  <p class="font-medium text-gray-800">货物破损 - IN202504160007</p>
+                  <p class="text-sm text-gray-500 mt-1">德迅 · 精密仪器 · 3件/200kg</p>
+                  <p class="text-xs text-red-600 mt-1"><i class="fas fa-exclamation-triangle mr-1"></i>外包装破损，需拍照留底</p>
+                </div>
+                <span class="status-badge status-exception">异常</span>
+              </div>
+              <div class="flex gap-2 mt-3">
+                <button onclick="openModal('detailModal')" class="flex-1 py-1.5 bg-white border border-red-300 text-red-600 rounded text-sm hover:bg-red-50">查看</button>
+                <button class="flex-1 py-1.5 bg-red-500 text-white rounded text-sm hover:bg-red-600">拍照</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 普通待办 -->
+        <div class="bg-white rounded-lg shadow">
+          <div class="flex justify-between items-center px-4 py-3 border-b border-gray-200">
+            <h2 class="font-bold text-gray-800"><i class="fas fa-list mr-2 text-blue-500"></i>普通待办</h2>
+            <span class="text-sm text-blue-600 font-medium">5</span>
+          </div>
+          <div class="p-4 space-y-3">
+            <div class="todo-item todo-normal bg-blue-50 rounded-lg p-3">
+              <div class="flex justify-between items-start">
+                <div>
+                  <p class="font-medium text-gray-800">待收货 - IN202504160008</p>
+                  <p class="text-sm text-gray-500 mt-1">中外运 · 电子产品 · 80件/1200kg</p>
+                  <p class="text-xs text-gray-500 mt-1"><i class="fas fa-clock mr-1"></i>预约15:00</p>
+                </div>
+                <span class="status-badge status-pending">待收货</span>
+              </div>
+              <div class="flex gap-2 mt-3">
+                <button onclick="openReceiveModal('IN202504160008')" class="flex-1 py-1.5 bg-blue-500 text-white rounded text-sm hover:bg-blue-600">开始收货</button>
+              </div>
+            </div>
+            <div class="todo-item todo-normal bg-blue-50 rounded-lg p-3">
+              <div class="flex justify-between items-start">
+                <div>
+                  <p class="font-medium text-gray-800">待收货 - IN202504160009</p>
+                  <p class="text-sm text-gray-500 mt-1">嘉里物流 · 服装 · 200件</p>
+                  <p class="text-xs text-gray-500 mt-1"><i class="fas fa-clock mr-1"></i>预约15:30</p>
+                </div>
+                <span class="status-badge status-pending">待收货</span>
+              </div>
+              <div class="flex gap-2 mt-3">
+                <button onclick="openReceiveModal('IN202504160009')" class="flex-1 py-1.5 bg-blue-500 text-white rounded text-sm hover:bg-blue-600">开始收货</button>
+              </div>
+            </div>
+            <div class="todo-item todo-normal bg-blue-50 rounded-lg p-3">
+              <div class="flex justify-between items-start">
+                <div>
+                  <p class="font-medium text-gray-800">待称重 - IN202504160003</p>
+                  <p class="text-sm text-gray-500 mt-1">德迅 · 机械设备 · 8件/1200kg</p>
+                  <p class="text-xs text-yellow-600 mt-1"><i class="fas fa-weight mr-1"></i>待称重确认</p>
+                </div>
+                <span class="status-badge status-receiving">收货中</span>
+              </div>
+              <div class="flex gap-2 mt-3">
+                <button class="flex-1 py-1.5 bg-yellow-500 text-white rounded text-sm hover:bg-yellow-600">确认称重</button>
+              </div>
+            </div>
+            <div class="todo-item todo-low bg-green-50 rounded-lg p-3">
+              <div class="flex justify-between items-start">
+                <div>
+                  <p class="font-medium text-gray-800">待贴标 - IN202504160010</p>
+                  <p class="text-sm text-gray-500 mt-1">泛亚班拿 · 化工品 · 50件</p>
+                  <p class="text-xs text-gray-500 mt-1"><i class="fas fa-tag mr-1"></i>待贴标签</p>
+                </div>
+                <span class="status-badge status-completed">已完成</span>
+              </div>
+              <div class="flex gap-2 mt-3">
+                <button class="flex-1 py-1.5 bg-gray-500 text-white rounded text-sm hover:bg-gray-600">打印标签</button>
+              </div>
+            </div>
+            <div class="todo-item todo-low bg-green-50 rounded-lg p-3">
+              <div class="flex justify-between items-start">
+                <div>
+                  <p class="font-medium text-gray-800">待入库 - IN202504160011</p>
+                  <p class="text-sm text-gray-500 mt-1">乔达 · 医药用品 · 30件</p>
+                  <p class="text-xs text-gray-500 mt-1"><i class="fas fa-dolly mr-1"></i>待转内场</p>
+                </div>
+                <span class="status-badge status-completed">已完成</span>
+              </div>
+              <div class="flex gap-2 mt-3">
+                <button class="flex-1 py-1.5 bg-green-500 text-white rounded text-sm hover:bg-green-600">确认入库</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 今日作业时间线 -->
+      <div class="bg-white rounded-lg shadow mb-6">
+        <div class="px-4 py-3 border-b border-gray-200">
+          <h2 class="font-bold text-gray-800"><i class="fas fa-clock mr-2 text-green-500"></i>今日作业时间线</h2>
+        </div>
+        <div class="p-4">
+          <div class="relative">
+            <!-- 时间线 -->
+            <div class="absolute left-4 top-0 bottom-0 w-0.5 bg-gray-200"></div>
+            
+            <!-- 9:00 -->
+            <div class="relative flex gap-4 mb-4">
+              <div class="timeline-dot mt-1.5"></div>
+              <div class="flex-1 bg-green-50 rounded-lg p-3">
+                <div class="flex justify-between items-center">
+                  <div>
+                    <p class="font-medium text-gray-800">早会总结</p>
+                    <p class="text-sm text-gray-500">布置今日重点工作</p>
+                  </div>
+                  <span class="text-sm text-gray-500">09:00</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 10:30 -->
+            <div class="relative flex gap-4 mb-4">
+              <div class="timeline-dot mt-1.5"></div>
+              <div class="flex-1 bg-green-50 rounded-lg p-3">
+                <div class="flex justify-between items-center">
+                  <div>
+                    <p class="font-medium text-gray-800">收货完成 - IN202504160005</p>
+                    <p class="text-sm text-gray-500">乔达 · 医药用品 · 15件/120kg</p>
+                  </div>
+                  <span class="text-sm text-gray-500">10:55</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 13:45 -->
+            <div class="relative flex gap-4 mb-4">
+              <div class="timeline-dot mt-1.5 bg-green-500"></div>
+              <div class="flex-1 bg-green-50 rounded-lg p-3">
+                <div class="flex justify-between items-center">
+                  <div>
+                    <p class="font-medium text-gray-800">收货完成 - IN202504160001</p>
+                    <p class="text-sm text-gray-500">中外运 · 电子产品 · 50件/850kg</p>
+                  </div>
+                  <span class="text-sm text-gray-500">13:45</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 15:00 预计 -->
+            <div class="relative flex gap-4">
+              <div class="timeline-dot mt-1.5 bg-yellow-500"></div>
+              <div class="flex-1 bg-yellow-50 rounded-lg p-3 border border-yellow-200">
+                <div class="flex justify-between items-center">
+                  <div>
+                    <p class="font-medium text-gray-800">预计收货 - IN202504160008</p>
+                    <p class="text-sm text-gray-500">中外运 · 电子产品 · 80件/1200kg</p>
+                  </div>
+                  <span class="text-sm text-yellow-600">15:00 预计</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 司机预约列表 -->
+      <div class="bg-white rounded-lg shadow">
+        <div class="flex justify-between items-center px-4 py-3 border-b border-gray-200">
+          <h2 class="font-bold text-gray-800"><i class="fas fa-truck mr-2 text-purple-500"></i>今日司机预约</h2>
+          <span class="text-sm text-gray-500">共 28 条</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead class="bg-gray-50">
+              <tr>
+                <th class="px-4 py-2 text-left text-sm font-medium text-gray-600">入仓单号</th>
+                <th class="px-4 py-2 text-left text-sm font-medium text-gray-600">车牌号</th>
+                <th class="px-4 py-2 text-left text-sm font-medium text-gray-600">司机</th>
+                <th class="px-4 py-2 text-left text-sm font-medium text-gray-600">件/重/体</th>
+                <th class="px-4 py-2 text-left text-sm font-medium text-gray-600">预约时间</th>
+                <th class="px-4 py-2 text-left text-sm font-medium text-gray-600">状态</th>
+                <th class="px-4 py-2 text-left text-sm font-medium text-gray-600">操作</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+              <tr>
+                <td class="px-4 py-2 text-sm text-blue-600">IN202504160006</td>
+                <td class="px-4 py-2 text-sm">沪A12345</td>
+                <td class="px-4 py-2 text-sm">张师傅</td>
+                <td class="px-4 py-2 text-sm">15件/120kg</td>
+                <td class="px-4 py-2 text-sm">14:00</td>
+                <td class="px-4 py-2"><span class="status-badge status-pending">迟到</span></td>
+                <td class="px-4 py-2 text-sm">
+                  <button class="text-blue-600 hover:text-blue-800">联系</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2 text-sm text-blue-600">IN202504160007</td>
+                <td class="px-4 py-2 text-sm">沪B67890</td>
+                <td class="px-4 py-2 text-sm">李师傅</td>
+                <td class="px-4 py-2 text-sm">3件/200kg</td>
+                <td class="px-4 py-2 text-sm">14:30</td>
+                <td class="px-4 py-2"><span class="status-badge status-pending">待收货</span></td>
+                <td class="px-4 py-2 text-sm">
+                  <button class="text-blue-600 hover:text-blue-800">查看</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2 text-sm text-blue-600">IN202504160008</td>
+                <td class="px-4 py-2 text-sm">沪C11111</td>
+                <td class="px-4 py-2 text-sm">王师傅</td>
+                <td class="px-4 py-2 text-sm">80件/1200kg</td>
+                <td class="px-4 py-2 text-sm">15:00</td>
+                <td class="px-4 py-2"><span class="status-badge status-pending">待收货</span></td>
+                <td class="px-4 py-2 text-sm">
+                  <button class="text-blue-600 hover:text-blue-800">查看</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-4 py-2 text-sm text-blue-600">IN202504160009</td>
+                <td class="px-4 py-2 text-sm">沪D22222</td>
+                <td class="px-4 py-2 text-sm">赵师傅</td>
+                <td class="px-4 py-2 text-sm">200件/500kg</td>
+                <td class="px-4 py-2 text-sm">15:30</td>
+                <td class="px-4 py-2"><span class="status-badge status-pending">待收货</span></td>
+                <td class="px-4 py-2 text-sm">
+                  <button class="text-blue-600 hover:text-blue-800">查看</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="flex justify-center gap-2 py-3 border-t border-gray-200">
+          <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100 text-sm">上一页</button>
+          <button class="px-3 py-1 bg-blue-600 text-white rounded text-sm">1</button>
+          <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100 text-sm">2</button>
+          <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100 text-sm">3</button>
+          <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100 text-sm">...</button>
+          <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100 text-sm">6</button>
+          <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100 text-sm">下一页</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 详情弹窗 -->
+  <div id="detailModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-lg w-[500px] max-h-[80vh] overflow-y-auto">
+      <div class="flex justify-between items-center px-6 py-4 border-b border-gray-200">
+        <h2 class="text-lg font-bold text-gray-800">异常详情</h2>
+        <button onclick="closeModal('detailModal')" class="text-gray-500 hover:text-gray-700">
+          <i class="fas fa-times text-xl"></i>
+        </button>
+      </div>
+      <div class="p-6">
+        <div class="bg-gray-50 rounded-lg p-4 space-y-3">
+          <div class="flex justify-between">
+            <span class="text-gray-500">入仓单号</span>
+            <span class="text-gray-800 font-medium">IN202504160004</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500">客户名称</span>
+            <span class="text-gray-800">泛亚班拿</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500">货物信息</span>
+            <span class="text-gray-800">化工品</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500">件/重/体</span>
+            <span class="text-gray-800">25件/450kg/5.5cbm</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500">异常类型</span>
+            <span class="text-red-600 font-medium">重量差异</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500">异常描述</span>
+            <span class="text-gray-800">实收420kg，系统450kg，少30kg</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-500">发现时间</span>
+            <span class="text-gray-800">2025-04-16 09:50</span>
+          </div>
+        </div>
+        <div class="mt-4">
+          <label class="block text-sm font-medium text-gray-700 mb-1">处理方式</label>
+          <select class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500">
+            <option>选择处理方式</option>
+            <option>现场核实更正</option>
+            <option>联系客户确认</option>
+            <option>拒绝收货</option>
+            <option>申请理赔</option>
+          </select>
+        </div>
+        <div class="mt-4">
+          <label class="block text-sm font-medium text-gray-700 mb-1">处理备注</label>
+          <textarea rows="3" placeholder="请输入处理备注" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-blue-500"></textarea>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 px-6 py-4 border-t border-gray-200 bg-gray-50">
+        <button onclick="closeModal('detailModal')" class="px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300">取消</button>
+        <button onclick="closeModal('detailModal')" class="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600">确认处理</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 异常处理弹窗 -->
+  <div id="exceptionModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-lg w-[600px] max-h-[80vh] overflow-y-auto">
+      <div class="flex justify-between items-center px-6 py-4 border-b border-gray-200">
+        <h2 class="text-lg font-bold text-gray-800">异常件列表</h2>
+        <button onclick="closeModal('exceptionModal')" class="text-gray-500 hover:text-gray-700">
+          <i class="fas fa-times text-xl"></i>
+        </button>
+      </div>
+      <div class="p-4 space-y-3">
+        <div class="bg-red-50 rounded-lg p-4 border border-red-200">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="font-medium text-gray-800">IN202504160004 - 重量差异</p>
+              <p class="text-sm text-gray-500 mt-1">泛亚班拿 · 化工品 · 25件</p>
+              <p class="text-xs text-red-600 mt-1">实收420kg，系统450kg，少30kg</p>
+            </div>
+            <span class="status-badge status-exception">待处理</span>
+          </div>
+          <div class="flex gap-2 mt-3">
+            <button class="flex-1 py-2 bg-white border border-red-300 text-red-600 rounded hover:bg-red-50">查看详情</button>
+            <button class="flex-1 py-2 bg-red-500 text-white rounded hover:bg-red-600">处理</button>
+          </div>
+        </div>
+        <div class="bg-red-50 rounded-lg p-4 border border-red-200">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="font-medium text-gray-800">IN202504160007 - 货物破损</p>
+              <p class="text-sm text-gray-500 mt-1">德迅 · 精密仪器 · 3件</p>
+              <p class="text-xs text-red-600 mt-1">外包装破损，需拍照留底</p>
+            </div>
+            <span class="status-badge status-exception">待处理</span>
+          </div>
+          <div class="flex gap-2 mt-3">
+            <button class="flex-1 py-2 bg-white border border-red-300 text-red-600 rounded hover:bg-red-50">查看详情</button>
+            <button class="flex-1 py-2 bg-red-500 text-white rounded hover:bg-red-600">处理</button>
+          </div>
+        </div>
+        <div class="bg-yellow-50 rounded-lg p-4 border border-yellow-200">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="font-medium text-gray-800">IN202504160012 - 标签损坏</p>
+              <p class="text-sm text-gray-500 mt-1">乔达 · 医药用品 · 10件</p>
+              <p class="text-xs text-yellow-600 mt-1">标签模糊，需重新打印</p>
+            </div>
+            <span class="status-badge status-pending">待处理</span>
+          </div>
+          <div class="flex gap-2 mt-3">
+            <button class="flex-1 py-2 bg-white border border-yellow-300 text-yellow-600 rounded hover:bg-yellow-50">查看详情</button>
+            <button class="flex-1 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600">重新打印</button>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 px-6 py-4 border-t border-gray-200 bg-gray-50">
+        <button onclick="closeModal('exceptionModal')" class="px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 弹窗控制
+    function openModal(modalId) {
+      document.getElementById(modalId).classList.remove('hidden');
+      document.getElementById(modalId).classList.add('flex');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+      document.getElementById(modalId).classList.remove('flex');
+    }
+
+    function openReceiveModal(inboundNo) {
+      // 跳转到收货页面，开始收货
+      window.location.href = 'pre-warehouse-receipt.html';
+    }
+
+    function resolveException(index) {
+      openModal('detailModal');
+    }
+
+    // 点击弹窗外部关闭
+    document.querySelectorAll('[id^="detailModal"], [id^="exceptionModal"]').forEach(modal => {
+      modal.addEventListener('click', function(e) {
+        if (e.target === this) {
+          this.classList.add('hidden');
+          this.classList.remove('flex');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

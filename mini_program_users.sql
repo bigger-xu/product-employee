@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS `mini_program_users` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `openid` VARCHAR(64) NOT NULL,
+    `unionid` VARCHAR(64) DEFAULT NULL,
+    `phone` VARCHAR(20) DEFAULT NULL,
+    `nickname` VARCHAR(50) DEFAULT NULL,
+    `avatar` VARCHAR(500) DEFAULT NULL,
+    `gender` TINYINT UNSIGNED DEFAULT 0,
+    `country` VARCHAR(50) DEFAULT NULL,
+    `province` VARCHAR(50) DEFAULT NULL,
+    `city` VARCHAR(50) DEFAULT NULL,
+    `last_login_at` DATETIME DEFAULT NULL,
+    `status` TINYINT UNSIGNED DEFAULT 1,
+    `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uk_openid` (`openid`),
+    KEY `idx_phone` (`phone`),
+    KEY `idx_created_at` (`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

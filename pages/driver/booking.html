@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>司机预约 - 航空物流司机端</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    .btn-primary { background: #3182ce; }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+  <div class="bg-blue-900 text-white px-4 py-3 flex items-center justify-between sticky top-0 z-50">
+    <a href="index.html" class="flex items-center gap-3">
+      <i class="fas fa-plane text-xl"></i>
+      <span class="font-bold">ECargo-司机端</span>
+    </a>
+  </div>
+
+  <div class="p-4">
+    <div class="mb-4">
+      <h1 class="text-xl font-bold text-gray-800">司机预约</h1>
+      <p class="text-gray-500 text-sm mt-1">填写货物送达信息</p>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-4 mb-4">
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm text-gray-600 mb-1">前置仓 <span class="text-red-500">*</span></label>
+          <div onclick="openWarehousePicker()" class="w-full px-3 py-3 border border-gray-300 rounded-lg bg-white flex justify-between items-center cursor-pointer">
+            <span id="warehouseDisplay" class="text-gray-400">请选择前置仓</span>
+            <i class="fas fa-chevron-down text-gray-400"></i>
+</div>
+
+  <div id="warehousePicker" class="fixed inset-0 bg-black bg-opacity-50 hidden items-end justify-center z-50">
+    <div class="bg-white rounded-t-lg w-full max-h-[60vh] overflow-y-auto">
+      <div class="sticky top-0 bg-white flex justify-between items-center px-4 py-3 border-b border-gray-200">
+        <span class="font-medium text-gray-600" onclick="closeWarehousePicker()">取消</span>
+        <span class="font-bold text-gray-800">选择前置仓</span>
+        <span class="font-medium text-blue-600" onclick="confirmWarehouse()">确定</span>
+      </div>
+      <div id="warehouseList" class="px-4 py-2">
+        <div onclick="selectWarehouse('浦东前置仓')" class="py-3 border-b border-gray-100 text-gray-800">浦东前置仓</div>
+        <div onclick="selectWarehouse('浦西前置仓')" class="py-3 border-b border-gray-100 text-gray-800">浦西前置仓</div>
+        <div onclick="selectWarehouse('虹桥前置仓')" class="py-3 border-b border-gray-100 text-gray-800">虹桥前置仓</div>
+        <div onclick="selectWarehouse('外高桥前置仓')" class="py-3 border-b border-gray-100 text-gray-800">外高桥前置仓</div>
+      </div>
+    </div>
+  </div>
+          <select id="warehouse" class="hidden">
+            <option value="">请选择前置仓</option>
+            <option value="浦东前置仓">浦东前置仓</option>
+            <option value="浦西前置仓">浦西前置仓</option>
+            <option value="虹桥前置仓">虹桥前置仓</option>
+            <option value="外高桥前置仓">外高桥前置仓</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm text-gray-600 mb-1">入仓单号 <span class="text-red-500">*</span></label>
+          <input id="inboundNo" type="text" placeholder="请输入入仓单号" 
+            class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 text-base">
+        </div>
+
+        <div>
+          <label class="block text-sm text-gray-600 mb-1">件數 <span class="text-red-500">*</span></label>
+          <input id="pieceCount" type="number" placeholder="请输入货物件数" 
+            class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 text-base">
+        </div>
+
+        <div>
+          <label class="block text-sm text-gray-600 mb-1">重量(KG)</label>
+          <input id="weight" type="number" step="0.1" placeholder="请输入货物重量" 
+            class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 text-base">
+        </div>
+
+        <div>
+          <label class="block text-sm text-gray-600 mb-1">体积(CBM)</label>
+          <input id="volume" type="number" step="0.01" placeholder="请输入货物体积" 
+            class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 text-base">
+        </div>
+
+        <div>
+          <label class="block text-sm text-gray-600 mb-1">预计送达时间 <span class="text-red-500">*</span></label>
+          <input id="etaTime" type="datetime-local" 
+            class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 text-base">
+        </div>
+
+        <div>
+          <label class="block text-sm text-gray-600 mb-1">备注</label>
+          <textarea id="remark" rows="2" placeholder="特殊情况说明（选填）" 
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500"></textarea>
+        </div>
+      </div>
+
+      <button onclick="submitBooking()" class="w-full py-4 bg-green-600 text-white rounded-lg hover:bg-green-700 font-bold text-lg mt-6">
+        <i class="fas fa-check mr-2"></i>确认预约
+      </button>
+    </div>
+
+    <div class="bg-blue-50 rounded-lg p-4">
+      <div class="flex items-start gap-3">
+        <i class="fas fa-info-circle text-blue-600 mt-1"></i>
+        <div class="text-sm text-blue-800">
+          <p class="font-medium mb-1">温馨提示</p>
+          <p>带 * 号的为必填项，请如实填写</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-lg w-[85%] p-6 text-center">
+      <div class="mb-4">
+        <i class="fas fa-check-circle text-6xl text-green-500"></i>
+      </div>
+      <h2 class="text-xl font-bold text-gray-800 mb-2">预约成功</h2>
+      <p class="text-gray-500 mb-6">预约信息已提交</p>
+      <button onclick="closeSuccessModal()" class="w-full py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 font-medium">
+        确定
+      </button>
+    </div>
+  </div>
+
+  <script>
+    let selectedWarehouse = '';
+
+    function openWarehousePicker() {
+      document.getElementById('warehousePicker').classList.remove('hidden');
+      document.getElementById('warehousePicker').classList.add('flex');
+    }
+
+    function closeWarehousePicker() {
+      document.getElementById('warehousePicker').classList.add('hidden');
+      document.getElementById('warehousePicker').classList.remove('flex');
+    }
+
+    function selectWarehouse(value) {
+      selectedWarehouse = value;
+      document.getElementById('warehouse').value = value;
+      document.getElementById('warehouseDisplay').textContent = value;
+      document.getElementById('warehouseDisplay').classList.remove('text-gray-400');
+      document.getElementById('warehouseDisplay').classList.add('text-gray-800');
+    }
+
+    function confirmWarehouse() {
+      if (!selectedWarehouse) {
+        alert('请选择前置仓');
+        return;
+      }
+      closeWarehousePicker();
+    }
+
+    function submitBooking() {
+      const inboundNo = document.getElementById('inboundNo').value.trim();
+      const warehouse = document.getElementById('warehouse').value;
+      const pieceCount = document.getElementById('pieceCount').value.trim();
+      const weight = document.getElementById('weight').value.trim();
+      const volume = document.getElementById('volume').value.trim();
+      const etaTime = document.getElementById('etaTime').value;
+      const remark = document.getElementById('remark').value.trim();
+      const plate = localStorage.getItem('driverPlate') || '未绑定';
+
+      if (!inboundNo) {
+        alert('请输入入仓单号');
+        return;
+      }
+      if (!warehouse) {
+        alert('请选择前置仓');
+        return;
+      }
+      if (!pieceCount) {
+        alert('请输入货物件数');
+        return;
+      }
+      if (!etaTime) {
+        alert('请选择预计送达时间');
+        return;
+      }
+
+      const record = {
+        inboundNo,
+        warehouse,
+        pieces: pieceCount,
+        weight: weight || '0',
+        volume: volume || '0',
+        eta: etaTime.replace('T', ' ').substring(0, 16),
+        remark,
+        plate,
+        createTime: new Date().toLocaleString('zh-CN'),
+        status: 'pending'
+      };
+
+      const records = JSON.parse(localStorage.getItem('bookingRecords') || '[]');
+      records.unshift(record);
+      localStorage.setItem('bookingRecords', JSON.stringify(records));
+
+      document.getElementById('successModal').classList.remove('hidden');
+      document.getElementById('successModal').classList.add('flex');
+    }
+
+    function closeSuccessModal() {
+      document.getElementById('successModal').classList.add('hidden');
+      document.getElementById('successModal').classList.remove('flex');
+      document.getElementById('inboundNo').value = '';
+      document.getElementById('warehouse').value = '';
+      selectedWarehouse = '';
+      document.getElementById('warehouseDisplay').textContent = '请选择前置仓';
+      document.getElementById('warehouseDisplay').classList.add('text-gray-400');
+      document.getElementById('warehouseDisplay').classList.remove('text-gray-800');
+      document.getElementById('pieceCount').value = '';
+      document.getElementById('weight').value = '';
+      document.getElementById('volume').value = '';
+      document.getElementById('etaTime').value = '';
+      document.getElementById('remark').value = '';
+    }
+
+    document.getElementById('successModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeSuccessModal();
+      }
+    });
+
+    document.getElementById('warehousePicker').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeWarehousePicker();
+      }
+    });
+  </script>
+</body>
+</html>

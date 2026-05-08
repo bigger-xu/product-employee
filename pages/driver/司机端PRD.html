@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>航空物流司机端 PRD 文档</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    .toc-link { color: #3182ce; text-decoration: none; }
+    .toc-link:hover { text-decoration: underline; }
+    h2 { border-left: 4px solid #3182ce; padding-left: 12px; }
+    h3 { border-left: 3px solid #38a169; padding-left: 10px; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+    th, td { border: 1px solid #e5e7eb; padding: 10px 12px; text-align: left; }
+    th { background: #f3f4f6; font-weight: 600; }
+    tr:nth-child(even) { background: #f9fafb; }
+    .code-block { background: #1f2937; color: #e5e7eb; padding: 16px; border-radius: 8px; overflow-x: auto; font-family: monospace; font-size: 13px; }
+    .flow-box { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 16px 0; }
+    .flow-arrow { display: flex; align-items: center; color: #6b7280; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <!-- 顶部导航 -->
+  <div class="bg-blue-900 text-white px-4 py-3 flex items-center justify-between sticky top-0 z-50">
+    <div class="flex items-center gap-3">
+      <i class="fas fa-file-alt text-xl"></i>
+      <span class="font-bold">ECargo - 司机端 PRD</span>
+    </div>
+    <span class="text-sm opacity-80">v1.0.0</span>
+  </div>
+
+  <div class="max-w-4xl mx-auto p-4">
+    <!-- 文档标题 -->
+    <div class="bg-white rounded-lg shadow p-6 mb-4">
+      <h1 class="text-2xl font-bold text-gray-800 mb-2">航空物流司机端 PRD 文档</h1>
+      <p class="text-gray-500">ECargo Driver Terminal - Product Requirements Document</p>
+      <div class="flex gap-4 mt-4 text-sm text-gray-500">
+        <span><i class="fas fa-calendar mr-1"></i>2025-04-16</span>
+        <span><i class="fas fa-user mr-1"></i>产品团队</span>
+        <span><i class="fas fa-tag mr-1"></i>V1.0.0</span>
+      </div>
+    </div>
+
+    <!-- 目录 -->
+    <div class="bg-white rounded-lg shadow p-6 mb-4">
+      <h2 class="text-lg font-bold text-gray-800 mb-4">目录</h2>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#section1" class="toc-link">一、产品概述</a></li>
+        <li><a href="#section2" class="toc-link">二、功能模块详细说明</a></li>
+        <li><a href="#section3" class="toc-link">三、用户交互流程</a></li>
+        <li><a href="#section4" class="toc-link">四、数据模型</a></li>
+        <li><a href="#section5" class="toc-link">五、非功能性需求</a></li>
+        <li><a href="#section6" class="toc-link">六、版本历史</a></li>
+      </ul>
+    </div>
+
+    <!-- 一、产品概述 -->
+    <div id="section1" class="bg-white rounded-lg shadow p-6 mb-4">
+      <h2 class="text-xl font-bold text-gray-800 mb-4">一、产品概述</h2>
+      
+      <h3 class="text-base font-semibold text-gray-700 mb-2">1.1 产品定位</h3>
+      <p class="text-gray-600 mb-4">ECargo司机端是航空物流货代系统的司机端移动Web应用，为物流司机提供货物运输预约、任务管理、签到送达等核心功能的移动端操作入口。</p>
+
+      <h3 class="text-base font-semibold text-gray-700 mb-2">1.2 目标用户</h3>
+      <ul class="text-gray-600 mb-4 list-disc list-inside space-y-1">
+        <li><strong>主要用户</strong>：航空货代公司合作的签约司机</li>
+        <li><strong>用户特征</strong>：熟悉智能手机操作，有货运驾驶经验</li>
+      </ul>
+
+      <h3 class="text-base font-semibold text-gray-700 mb-2">1.3 产品形态</h3>
+      <ul class="text-gray-600 mb-4 list-disc list-inside space-y-1">
+        <li><strong>技术架构</strong>：移动端Web应用（H5）</li>
+        <li><strong>适配终端</strong>：iOS/Android智能手机</li>
+        <li><strong>访问方式</strong>：微信内嵌浏览器、独立浏览器</li>
+        <li><strong>无需安装</strong>：通过URL直接访问</li>
+      </ul>
+
+      <h3 class="text-base font-semibold text-gray-700 mb-2">1.4 核心功能矩阵</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>序号</th>
+            <th>功能模块</th>
+            <th>功能点</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>首页/个人中心</td>
+            <td>车牌绑定、司机信息展示、快速入口</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>司机预约</td>
+            <td>填写入仓单信息、货物信息、预计送达时间</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>我的任务</td>
+            <td>任务列表、任务状态筛选、签到、送达确认</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>预约记录</td>
+            <td>历史预约查询、预约详情、取消预约</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>个人信息</td>
+            <td>微信授权登录、个人信息维护</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 二、功能模块详细说明 -->
+    <div id="section2" class="bg-white rounded-lg shadow p-6 mb-4">
+      <h2 class="text-xl font-bold text-gray-800 mb-4">二、功能模块详细说明</h2>
+
+      <!-- 2.1 首页 -->
+      <h3 class="text-base font-semibold text-gray-700 mb-2">2.1 首页（index.html）</h3>
+      
+      <h4 class="text-sm font-medium text-gray-600 mb-1">2.1.1 功能概述</h4>
+      <p class="text-gray-600 mb-3">首页是司机的个人 dashboard，展示当前绑定车牌信息，提供功能模块快捷入口。</p>
+
+      <h4 class="text-sm font-medium text-gray-600 mb-1">2.1.2 页面结构</h4>
+      <div class="bg-gray-50 rounded-lg p-4 mb-3 space-y-2 text-sm text-gray-600">
+        <p><strong>顶部导航栏</strong>：品牌标识 + 个人信息入口</p>
+        <p><strong>司机信息卡片</strong>：用户头像/图标、欢迎文字、司机姓名、车牌号选择器（支持切换）</p>
+        <p><strong>功能入口卡片</strong>：2列布局 - 司机预约、预约记录</p>
+        <p><strong>功能入口卡片</strong>：1列布局 - 我的任务</p>
+      </div>
+
+      <h4 class="text-sm font-medium text-gray-600 mb-1">2.1.3 交互逻辑 - 车牌绑定功能</h4>
+      <ul class="text-gray-600 mb-3 list-disc list-inside space-y-1">
+        <li>点击「绑定车牌」或车牌号区域，弹出车牌输入弹窗</li>
+        <li>输入车牌号后自动保存到本地存储</li>
+        <li>保留最近10个历史车牌记录</li>
+        <li>支持从历史记录中快速切换当前车牌</li>
+        <li>车牌号自动转大写存储</li>
+      </ul>
+
+      <h4 class="text-sm font-medium text-gray-600 mb-1">2.1.4 数据存储</h4>
+      <table class="text-sm">
+        <thead>
+          <tr>
+            <th>字段</th>
+            <th>类型</th>
+            <th>说明</th>
+            <th>示例</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>driverPlate</td>
+            <td>string</td>
+            <td>当前绑定车牌号</td>
+            <td>沪A12345</td>
+          </tr>
+          <tr>
+            <td>plateHistory</td>
+            <td>array</td>
+            <td>历史车牌列表</td>
+            <td>["沪A12345", "沪B67890"]</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 2.2 司机预约 -->
+      <h3 class="text-base font-semibold text-gray-700 mb-2 mt-6">2.2 司机预约（booking.html）</h3>
+      
+      <h4 class="text-sm font-medium text-gray-600 mb-1">2.2.1 功能概述</h4>
+      <p class="text-gray-600 mb-3">司机填写货物送达预约信息，系统生成预约记录并提交。</p>
+
+      <h4 class="text-sm font-medium text-gray-600 mb-1">2.2.2 表单字段详情</h4>
+      <table class="text-sm">
+        <thead>
+          <tr>
+            <th>字段</th>
+            <th>类型</th>
+            <th>必填</th>
+            <th>格式要求</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>入仓单号</td>
+            <td>text</td>
+            <td>是</td>
+            <td>IN + 年月日 + 序号</td>
+            <td>系统生成的入仓单号</td>
+          </tr>
+          <tr>
+            <td>件数</td>
+            <td>number</td>
+            <td>是</td>
+            <td>正整数</td>
+            <td>货物总件数</td>
+          </tr>
+          <tr>
+            <td>重量(KG)</td>
+            <td>number</td>
+            <td>是</td>
+            <td>>0, 1位小数</td>
+            <td>货物总重量</td>
+          </tr>
+          <tr>
+            <td>体积(CBM)</td>
+            <td>number</td>
+            <td>是</td>
+            <td>>0, 2位小数</td>
+            <td>货物体积</td>
+          </tr>
+          <tr>
+            <td>预计送达时间</td>
+            <td>datetime-local</td>
+            <td>是</td>
+            <td>YYYY-MM-DDTHH:mm</td>
+            <td>司机预计送达时间</td>
+          </tr>
+          <tr>
+            <td>备注</td>
+            <td>textarea</td>
+            <td>否</td>
+            <td>max 200字符</td>
+            <td>特殊情况说明</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4 class="text-sm font-medium text-gray-600 mb-1">2.2.3 业务流程</h4>
+      <div class="bg-gray-50 rounded-lg p-4 mb-3 text-sm text-gray-600">
+        <p>1. 司机填写预约表单</p>
+        <p class="my-1">2. 点击"确认预约"按钮</p>
+        <p class="my-1">3. 系统校验必填字段</p>
+        <p class="my-1">4. 校验通过 → 保存预约记录 → 弹出成功提示 → 清空表单</p>
+        <p class="my-1">5. 校验失败 → Alert提示具体错误</p>
+      </div>
+
+      <h4 class="text-sm font-medium text-gray-600 mb-1">2.2.4 状态说明</h4>
+      <table class="text-sm">
+        <thead>
+          <tr>
+            <th>状态码</th>
+            <th>说明</th>
+            <th>触发场景</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>pending</td>
+            <td>待执行</td>
+            <td>预约刚提交</td>
+          </tr>
+          <tr>
+            <td>cancelled</td>
+            <td>已取消</td>
+            <td>司机主动取消</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 2.3 我的任务 -->
+      <h3 class="text-base font-semibold text-gray-700 mb-2 mt-6">2.3 我的任务（task-list.html）</h3>
+      
+      <h4 class="text-sm font-medium text-gray-600 mb-1">2.3.1 功能概述</h4>
+      <p class="text-gray-600 mb-3">展示派车任务和司机自主预约任务，支持签到、送达确认等操作。</p>
+
+      <h4 class="text-sm font-medium text-gray-600 mb-1">2.3.2 页面结构</h4>
+      <div class="bg-gray-50 rounded-lg p-4 mb-3 space-y-2 text-sm text-gray-600">
+        <p><strong>顶部导航栏</strong>：品牌标识</p>
+        <p><strong>状态筛选 Tab</strong>：[全部任务] [运输中] [已送达]</p>
+        <p><strong>任务列表</strong>：卡片式展示，支持滚动加载</p>
+        <p><strong>详情弹窗</strong>：任务详情 + 状态记录</p>
+      </div>
+
+      <h4 class="text-sm font-medium text-gray-600 mb-1">2.3.3 交互逻辑</h4>
+      <ul class="text-gray-600 mb-3 list-disc list-inside space-y-1">
+        <li><strong>任务状态筛选</strong>：全部任务/运输中/已送达Tab切换</li>
+        <li><strong>签到操作</strong>：点击签到按钮，记录签到时间，生成签到状态记录</li>
+        <li><strong>送达操作</strong>：点击送达按钮，更新任务状态为已送达，记录送达时间</li>
+        <li><strong>查看详情</strong>：点击详情按钮，弹出详情弹窗</li>
+      </ul>
+
+      <h4 class="text-sm font-medium text-gray-600 mb-1">2.3.4 状态说明</h4>
+      <table class="text-sm">
+        <thead>
+          <tr>
+            <th>状态码</th>
+            <th>说明</th>
+            <th>可触发动作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>pending</td>
+            <td>待执行/待签到</td>
+            <td>签到</td>
+          </tr>
+          <tr>
+            <td>transporting</td>
+            <td>运输中</td>
+            <td>送达</td>
+          </tr>
+          <tr>
+            <td>arrived</td>
+            <td>已送达</td>
+            <td>查看详情</td>
+          </tr>
+          <tr>
+            <td>cancelled</td>
+            <td>已取消</td>
+            <td>无</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 2.4 预约记录 -->
+      <h3 class="text-base font-semibold text-gray-700 mb-2 mt-6">2.4 预约记录（booking-records.html）</h3>
+      
+      <h4 class="text-sm font-medium text-gray-600 mb-1">2.4.1 功能概述</h4>
+      <p class="text-gray-600 mb-3">展示司机自主提交的预约记录，支持查看详情和取消预约。</p>
+
+      <h4 class="text-sm font-medium text-gray-600 mb-1">2.4.2 交互逻辑</h4>
+      <ul class="text-gray-600 mb-3 list-disc list-inside space-y-1">
+        <li><strong>查看详情</strong>：点击查看详情按钮，弹出详情弹窗</li>
+        <li><strong>取消预约</strong>：点击取消按钮，二次确认后更新状态</li>
+      </ul>
+
+      <h4 class="text-sm font-medium text-gray-600 mb-1">2.4.3 状态说明</h4>
+      <table class="text-sm">
+        <thead>
+          <tr>
+            <th>状态码</th>
+            <th>显示文字</th>
+            <th>按钮显示</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>pending</td>
+            <td>待执行</td>
+            <td>查看详情 + 取消</td>
+          </tr>
+          <tr>
+            <td>cancelled</td>
+            <td>已取消</td>
+            <td>查看详情</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 2.5 个人信息 -->
+      <h3 class="text-base font-semibold text-gray-700 mb-2 mt-6">2.5 个人信息（profile.html）</h3>
+      
+      <h4 class="text-sm font-medium text-gray-600 mb-1">2.5.1 功能概述</h4>
+      <p class="text-gray-600 mb-3">司机登录、个人信息维护。</p>
+
+      <h4 class="text-sm font-medium text-gray-600 mb-1">2.5.2 登录流程</h4>
+      <div class="bg-gray-50 rounded-lg p-4 mb-3 text-sm text-gray-600">
+        <p>1. 用户点击「微信授权登录」</p>
+        <p class="my-1">2. 系统标记登录状态为已登录</p>
+        <p class="my-1">3. 显示个人信息视图</p>
+        <p class="my-1">4. 加载默认信息（昵称、电话）</p>
+      </div>
+
+      <h4 class="text-sm font-medium text-gray-600 mb-1">2.5.3 信息保存</h4>
+      <p class="text-gray-600">修改昵称后点击保存，更新本地存储的司机信息，提示保存成功。</p>
+    </div>
+
+    <!-- 三、用户交互流程 -->
+    <div id="section3" class="bg-white rounded-lg shadow p-6 mb-4">
+      <h2 class="text-xl font-bold text-gray-800 mb-4">三、用户交互流程</h2>
+
+      <h3 class="text-base font-semibold text-gray-700 mb-2">3.1 核心业务流程</h3>
+      <div class="flow-box mb-4">
+        <div class="bg-blue-100 rounded-lg p-3 text-center">
+          <i class="fas fa-home text-blue-600 mb-1"></i>
+          <p class="text-sm">首页</p>
+        </div>
+        <div class="flow-arrow"><i class="fas fa-arrow-right"></i></div>
+        <div class="bg-green-100 rounded-lg p-3 text-center">
+          <i class="fas fa-calendar-plus text-green-600 mb-1"></i>
+          <p class="text-sm">司机预约</p>
+        </div>
+        <div class="flow-arrow"><i class="fas fa-arrow-right"></i></div>
+        <div class="bg-purple-100 rounded-lg p-3 text-center">
+          <i class="fas fa-list-alt text-purple-600 mb-1"></i>
+          <p class="text-sm">预约记录</p>
+        </div>
+      </div>
+      <div class="flow-box">
+        <div class="bg-blue-100 rounded-lg p-3 text-center">
+          <i class="fas fa-tasks text-blue-600 mb-1"></i>
+          <p class="text-sm">我的任务</p>
+        </div>
+      </div>
+
+      <h3 class="text-base font-semibold text-gray-700 mb-2 mt-6">3.2 任务执行流程</h3>
+      <div class="flow-box mb-4">
+        <div class="bg-gray-100 rounded-lg p-3 text-center">
+          <i class="fas fa-bell text-gray-600 mb-1"></i>
+          <p class="text-sm">收到任务</p>
+        </div>
+        <div class="flow-arrow"><i class="fas fa-arrow-right"></i></div>
+        <div class="bg-gray-100 rounded-lg p-3 text-center">
+          <i class="fas fa-map-marker-alt text-gray-600 mb-1"></i>
+          <p class="text-sm">到达提货地点</p>
+        </div>
+        <div class="flow-arrow"><i class="fas fa-arrow-right"></i></div>
+        <div class="bg-gray-100 rounded-lg p-3 text-center">
+          <i class="fas fa-sign-in-alt text-gray-600 mb-1"></i>
+          <p class="text-sm">发起签到</p>
+        </div>
+        <div class="flow-arrow"><i class="fas fa-arrow-right"></i></div>
+        <div class="bg-gray-100 rounded-lg p-3 text-center">
+          <i class="fas fa-truck text-gray-600 mb-1"></i>
+          <p class="text-sm">开始运输</p>
+        </div>
+        <div class="flow-arrow"><i class="fas fa-arrow-right"></i></div>
+        <div class="bg-gray-100 rounded-lg p-3 text-center">
+          <i class="fas fa-check text-gray-600 mb-1"></i>
+          <p class="text-sm">确认送达</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 四、数据模型 -->
+    <div id="section4" class="bg-white rounded-lg shadow p-6 mb-4">
+      <h2 class="text-xl font-bold text-gray-800 mb-4">四、数据模型</h2>
+
+      <h3 class="text-base font-semibold text-gray-700 mb-2">4.1 司机信息表 (driver)</h3>
+      <table class="text-sm">
+        <thead>
+          <tr>
+            <th>字段</th>
+            <th>类型</th>
+            <th>必填</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>id</td>
+            <td>string</td>
+            <td>是</td>
+            <td>司机ID（微信openid）</td>
+          </tr>
+          <tr>
+            <td>nickname</td>
+            <td>string</td>
+            <td>是</td>
+            <td>司机昵称</td>
+          </tr>
+          <tr>
+            <td>phone</td>
+            <td>string</td>
+            <td>否</td>
+            <td>联系电话</td>
+          </tr>
+          <tr>
+            <td>plate</td>
+            <td>string</td>
+            <td>否</td>
+            <td>当前绑定车牌</td>
+          </tr>
+          <tr>
+            <td>createTime</td>
+            <td>datetime</td>
+            <td>是</td>
+            <td>注册时间</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="text-base font-semibold text-gray-700 mb-2 mt-6">4.2 预约记录表 (booking)</h3>
+      <table class="text-sm">
+        <thead>
+          <tr>
+            <th>字段</th>
+            <th>类型</th>
+            <th>必填</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>id</td>
+            <td>string</td>
+            <td>是</td>
+            <td>预约ID（自增）</td>
+          </tr>
+          <tr>
+            <td>inboundNo</td>
+            <td>string</td>
+            <td>是</td>
+            <td>入仓单号</td>
+          </tr>
+          <tr>
+            <td>driverId</td>
+            <td>string</td>
+            <td>是</td>
+            <td>司机ID</td>
+          </tr>
+          <tr>
+            <td>plate</td>
+            <td>string</td>
+            <td>是</td>
+            <td>车牌号</td>
+          </tr>
+          <tr>
+            <td>pieces</td>
+            <td>int</td>
+            <td>是</td>
+            <td>件数</td>
+          </tr>
+          <tr>
+            <td>weight</td>
+            <td>decimal</td>
+            <td>是</td>
+            <td>重量</td>
+          </tr>
+          <tr>
+            <td>volume</td>
+            <td>decimal</td>
+            <td>是</td>
+            <td>体积</td>
+          </tr>
+          <tr>
+            <td>eta</td>
+            <td>datetime</td>
+            <td>是</td>
+            <td>预计送达时间</td>
+          </tr>
+          <tr>
+            <td>remark</td>
+            <td>string</td>
+            <td>否</td>
+            <td>备注</td>
+          </tr>
+          <tr>
+            <td>status</td>
+            <td>string</td>
+            <td>是</td>
+            <td>状态</td>
+          </tr>
+          <tr>
+            <td>createTime</td>
+            <td>datetime</td>
+            <td>是</td>
+            <td>创建时间</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="text-base font-semibold text-gray-700 mb-2 mt-6">4.3 任务表 (task)</h3>
+      <table class="text-sm">
+        <thead>
+          <tr>
+            <th>字段</th>
+            <th>类型</th>
+            <th>必填</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>id</td>
+            <td>string</td>
+            <td>是</td>
+            <td>任务ID</td>
+          </tr>
+          <tr>
+            <td>inboundNo</td>
+            <td>string</td>
+            <td>是</td>
+            <td>入仓单号</td>
+          </tr>
+          <tr>
+            <td>driverId</td>
+            <td>string</td>
+            <td>是</td>
+            <td>司机ID</td>
+          </tr>
+          <tr>
+            <td>plate</td>
+            <td>string</td>
+            <td>是</td>
+            <td>车牌号</td>
+          </tr>
+          <tr>
+            <td>pickupAddr</td>
+            <td>string</td>
+            <td>是</td>
+            <td>提货地址</td>
+          </tr>
+          <tr>
+            <td>deliveryAddr</td>
+            <td>string</td>
+            <td>是</td>
+            <td>送货地址</td>
+          </tr>
+          <tr>
+            <td>pieces</td>
+            <td>int</td>
+            <td>是</td>
+            <td>件数</td>
+          </tr>
+          <tr>
+            <td>weight</td>
+            <td>decimal</td>
+            <td>是</td>
+            <td>重量</td>
+          </tr>
+          <tr>
+            <td>volume</td>
+            <td>decimal</td>
+            <td>是</td>
+            <td>体积</td>
+          </tr>
+          <tr>
+            <td>eta</td>
+            <td>datetime</td>
+            <td>是</td>
+            <td>预计送达时间</td>
+          </tr>
+          <tr>
+            <td>status</td>
+            <td>string</td>
+            <td>是</td>
+            <td>任务状态</td>
+          </tr>
+          <tr>
+            <td>signInTime</td>
+            <td>datetime</td>
+            <td>否</td>
+            <td>签到时间</td>
+          </tr>
+          <tr>
+            <td>arrivedTime</td>
+            <td>datetime</td>
+            <td>否</td>
+            <td>送达时间</td>
+          </tr>
+          <tr>
+            <td>log</td>
+            <td>json</td>
+            <td>是</td>
+            <td>状态变更记录</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 五、非功能性需求 -->
+    <div id="section5" class="bg-white rounded-lg shadow p-6 mb-4">
+      <h2 class="text-xl font-bold text-gray-800 mb-4">五、非功能性需求</h2>
+
+      <h3 class="text-base font-semibold text-gray-700 mb-2">5.1 性能要求</h3>
+      <ul class="text-gray-600 mb-4 list-disc list-inside space-y-1">
+        <li>页面首屏加载时间 < 2秒</li>
+        <li>交互响应时间 < 500ms</li>
+        <li>支持离线查看缓存数据</li>
+      </ul>
+
+      <h3 class="text-base font-semibold text-gray-700 mb-2">5.2 兼容性要求</h3>
+      <ul class="text-gray-600 mb-4 list-disc list-inside space-y-1">
+        <li>iOS Safari 12+</li>
+        <li>Android Chrome 80+</li>
+        <li>微信内置浏览器</li>
+      </ul>
+
+      <h3 class="text-base font-semibold text-gray-700 mb-2">5.3 安全要求</h3>
+      <ul class="text-gray-600 mb-4 list-disc list-inside space-y-1">
+        <li>用户敏感信息（手机号）脱敏显示</li>
+        <li>本地存储数据需加密（生产环境）</li>
+        <li>登录态需token验证（生产环境）</li>
+      </ul>
+
+      <h3 class="text-base font-semibold text-gray-700 mb-2">5.4 适配规范</h3>
+      <ul class="text-gray-600 mb-4 list-disc list-inside space-y-1">
+        <li>按照 375×667 (iPhone SE) 基准设计</li>
+        <li>最大适配 428×926 (iPhone Max)</li>
+        <li>触摸热区 ≥ 44×44px</li>
+      </ul>
+    </div>
+
+    <!-- 六、版本历史 -->
+    <div id="section6" class="bg-white rounded-lg shadow p-6 mb-4">
+      <h2 class="text-xl font-bold text-gray-800 mb-4">六、版本历史</h2>
+
+      <table class="text-sm">
+        <thead>
+          <tr>
+            <th>版本</th>
+            <th>日期</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1.0.0</td>
+            <td>2025-04-16</td>
+            <td>初版发布，基于原型页面输出</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 class="text-base font-semibold text-gray-700 mb-2 mt-6">后续迭代建议</h3>
+      <ul class="text-gray-600 list-disc list-inside space-y-1">
+        <li><strong>地图集成</strong>：显示提货/送货点位置，支持导航</li>
+        <li><strong>消息推送</strong>：任务推送、状态变更通知</li>
+        <li><strong>在线支付</strong>：运费结算、线下收款确认</li>
+        <li><strong>评价系统</strong>：服务质量评价</li>
+        <li><strong>数据统计</strong>：司机接单量、收入统计</li>
+      </ul>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="text-center py-6 text-gray-400 text-sm">
+      <p>&copy; 2025 ECargo 航空物流系统. All rights reserved.</p>
+    </div>
+  </div>
+
+  <script>
+    // 平滑滚动到锚点
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

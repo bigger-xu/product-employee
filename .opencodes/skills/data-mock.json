@@ -1,0 +1,110 @@
+{
+  "name": "data-mock",
+  "description": "生成航空物流货代系统的模拟数据",
+  "version": "1.0.0",
+  "triggers": ["生成数据", "模拟数据", "示例数据"],
+  "parameters": {
+    "data_type": {
+      "type": "string",
+      "description": "数据类型",
+      "enum": ["booking", "customs", "finance", "customer", "flight", "warehouse"],
+      "required": true
+    },
+    "count": {
+      "type": "number",
+      "description": "数据条数",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 100
+    }
+  },
+  "data_templates": {
+    "booking": {
+      "fields": {
+        "booking_no": { "prefix": "BK", "format": "BK{YYYY}{MM}{DD}{0000}" },
+        "customer": ["中外运", "嘉里物流", "德迅", "泛亚班拿", "乔达", "辛克", "康捷空", "日通", "近铁", "锦程"],
+        "origin": ["PVG", "PEK", "CAN", "SZX", "CTU", "HGH", "XIY", "CKG"],
+        "destination": ["LAX", "JFK", "ORD", "FRA", "AMS", "LHR", "NRT", "ICN", "SIN", "HKG"],
+        "status": ["待确认", "已确认", "已入仓", "已报关", "已起飞", "已到达", "已清关", "已派送", "已完成"],
+        "cargo_name": ["电子产品", "服装", "机械设备", "医药用品", "化工品", "食品", "汽车零部件", "纺织品"]
+      },
+      "sample": {
+        "booking_no": "BK202504160001",
+        "booking_date": "2025-04-16",
+        "customer": "中外运",
+        "origin": "PVG",
+        "destination": "LAX",
+        "pieces": 50,
+        "weight": 850.5,
+        "volume": 12.5,
+        "cargo_name": "电子产品",
+        "flight_no": "CK123",
+        "flight_date": "2025-04-18",
+        "status": "已确认"
+      }
+    },
+    "customs": {
+      "fields": {
+        "declaration_no": { "format": "{YYYY}{MM}{DD}{000000}" },
+        "type": ["进口", "出口"],
+        "trade_mode": ["一般贸易", "进料加工", "来料加工", "保税仓储", "跨境电商"],
+        "status": ["待申报", "申报中", "已放行", "查验中", "已结关", "退单"]
+      },
+      "sample": {
+        "declaration_no": "20250416000001",
+        "type": "出口",
+        "declaration_date": "2025-04-16",
+        "trade_company": "中外运",
+        "hs_code": "8471.30.0000",
+        "cargo_name": "笔记本电脑",
+        "declaration_amount": 50000,
+        "currency": "USD",
+        "tariff": 0,
+        "status": "已放行"
+      }
+    },
+    "finance": {
+      "fields": {
+        "fee_no": { "prefix": "FE", "format": "FE{YYYY}{MM}{00000}" },
+        "fee_type": ["空运费", "燃油附加费", "报关费", "拖车费", "操作费", "仓储费", "保险费", "文件费"],
+        "currency": ["CNY", "USD", "EUR", "HKD"],
+        "settlement": ["预付", "到付", "月结"],
+        "status": ["待审核", "已审核", "已开票", "已收款", "已付款", "已核销"]
+      },
+      "sample": {
+        "fee_no": "FE20250400001",
+        "ref_no": "BK202504160001",
+        "counterparty": "中外运",
+        "fee_type": "空运费",
+        "amount": 15000,
+        "currency": "CNY",
+        "settlement": "月结",
+        "invoice_status": "已开票",
+        "payment_status": "已收款"
+      }
+    },
+    "customer": {
+      "fields": {
+        "customer_code": { "prefix": "C", "format": "C{00000}" },
+        "customer_type": ["直客", "同行", "海外代理"],
+        "credit_level": ["A", "B", "C", "D"],
+        "settlement_cycle": ["现结", "30天", "60天", "90天"]
+      },
+      "sample": {
+        "customer_code": "C00001",
+        "customer_name": "中外运",
+        "customer_type": "同行",
+        "contact": "张先生",
+        "phone": "13800138000",
+        "email": "contact@example.com",
+        "credit_level": "A",
+        "settlement_cycle": "30天"
+      }
+    }
+  },
+  "output_format": {
+    "javascript_array": true,
+    "json_file": false,
+    "inline_in_html": true
+  }
+}
